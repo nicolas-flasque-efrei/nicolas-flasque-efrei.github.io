@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing the forest simulator</title>
+<meta name="description" content="TI301 – Project “The Forest and the Light”: install and use the forest simulator in PyCharm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap">
+<link rel="alternate" hreflang="fr" href="../FR/simulateur.html">
+<link rel="stylesheet" href="../style.css?v=1">
+<script src="../script.js?v=1" defer></script>
+</head>
+<body>
+
+<div class="layout">
+
+<nav class="side" aria-label="Contents">
+  <label class="theme">Theme
+    <select id="optTheme">
+      <option value="auto">Automatic</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+      <option value="neon">Neon</option>
+      <option value="klear">Klear (accessibility)</option>
+    </select>
+  </label>
+  <p class="lang" aria-label="Language"><a href="../FR/simulateur.html" lang="fr" hreflang="fr"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#FFFFFF"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>FR</a><a href="../EN/simulateur.html" lang="en" aria-current="page"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="flag-uk"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#flag-uk)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>EN</a></p>
+  <p class="toc-title">Contents</p>
+  <ol class="toc">
+    <li><a href="#principle">The principle</a></li>
+    <li><a href="#python">A · Install Python</a></li>
+    <li><a href="#project">B · Create the PyCharm project</a></li>
+    <li><a href="#libraries">C · Install the libraries</a></li>
+    <li><a href="#run">D · Run the simulator</a></li>
+    <li><a href="#use">E · Use the simulator</a></li>
+    <li><a href="#analyse">F · Analyse with your C tool</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+  </ol>
+</nav>
+
+<div class="content">
+
+<header>
+  <div class="wrap">
+    <p class="kicker">TI301 – Algorithms and Data Structures 2 · Project “The Forest and the Light”</p>
+    <h1>Installing the forest simulator</h1>
+    <p>Download the archive <code>simulateur_foret_TI301.zip</code> from Moodle and unzip it. It contains two files: the simulator <code>simulateur_foret_etudiant.py</code> and <code>requirements.txt</code>, the list of the libraries it needs.</p>
+    <p>This page explains how to install it and run it in <strong>PyCharm</strong>. Each command is copied with the <span class="ui">Copy</span> button of its box.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="principle">
+    <h2><span class="h">The principle</span></h2>
+    <ul>
+      <li>The simulator is a Python program with a window. It simulates forests with the <strong>same rules</strong> as your C program of part 2, but much faster.</li>
+      <li>It saves its results in two CSV files, in the <strong>same format</strong> as the campaign of part 3: your analysis tool <code>p3_etape_3</code> reads them as they are.</li>
+      <li>It draws its random numbers with a different generator from your C program. With the same parameters and the same seed, the forests are therefore <strong>not identical</strong> to those of your program. Compare <strong>shapes of distributions</strong> (histograms, means, medians), never values tree by tree.</li>
+      <li>The simulator, its window and its files are in French: the button names below are given as they appear on screen.</li>
+      <li>Each student installs the simulator on their own computer. Parts A to C are done <strong>only once</strong>.</li>
+    </ul>
+  </section>
+
+  <section id="python">
+    <h2><span class="h">A · Install Python</span> <span class="who one">only once</span></h2>
+    <ol class="steps">
+      <li data-p="A"><strong>Check the Python version</strong>: open a terminal and type the command below (on macOS or Linux: <code>python3 --version</code>).
+<pre><code>python --version</code></pre>
+        <ul>
+          <li>The answer is <code>Python 3.9</code> or later → go to part B.</li>
+          <li>Error message, or an older version → step A2.</li>
+        </ul>
+      </li>
+      <li data-p="A"><strong>Install Python</strong>: download the latest version of Python 3 from <a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a> and run the installer.
+        <ul>
+          <li><strong>Windows</strong>: tick <span class="ui">Add python.exe to PATH</span> on the first screen. If you choose <span class="ui">Customize installation</span>, keep the option <span class="ui">tcl/tk and IDLE</span> ticked: it is what opens the simulator window.</li>
+          <li><strong>macOS</strong>: the python.org installer contains everything needed. With Homebrew, add Tk: <code>brew install python-tk</code>.</li>
+          <li><strong>Linux (Debian, Ubuntu)</strong>: <code>sudo apt install python3 python3-venv python3-tk</code>.</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="project">
+    <h2><span class="h">B · Create the PyCharm project</span> <span class="who one">only once</span></h2>
+    <ol class="steps">
+      <li data-p="B">Open PyCharm, then <span class="ui">File → New Project…</span> (or <span class="ui">New Project</span> on the welcome screen).</li>
+      <li data-p="B">Choose <span class="ui">Pure Python</span> (or <span class="ui">Python</span>, depending on the PyCharm version).</li>
+      <li data-p="B"><span class="ui">Location</span>: choose a folder, for example <code>simulateur_foret</code>. Do <strong>not</strong> put it in the folder of your C project.</li>
+      <li data-p="B"><span class="ui">Interpreter type</span>: <span class="ui">Project venv</span>. <span class="ui">Python version</span>: the Python of part A. Click <span class="ui">Create</span>.</li>
+      <li data-p="B"><strong>Add the two files</strong> of the archive, <code>simulateur_foret_etudiant.py</code> and <code>requirements.txt</code>, to the project folder: drag and drop them into the <span class="ui">Project</span> panel, on the left.</li>
+    </ol>
+  </section>
+
+  <section id="libraries">
+    <h2><span class="h">C · Install the libraries</span> <span class="who one">only once</span></h2>
+    <p class="lead">The simulator needs <strong>numpy</strong> (the computations) and <strong>matplotlib</strong> (the charts). The other modules it uses (tkinter, csv…) come with Python.</p>
+    <ol class="steps">
+      <li data-p="C"><strong>Open the terminal</strong> of PyCharm: <span class="ui">View → Tool Windows → Terminal</span> (<kbd>Alt</kbd>+<kbd>F12</kbd>). Check that the prompt starts with <code>(.venv)</code>: this is the environment of your project.</li>
+      <li data-p="C"><strong>Install the libraries</strong>:
+<pre><code>python -m pip install -r requirements.txt</code></pre>
+        <ul>
+          <li>The last line starts with <code>Successfully installed</code> → go to part D.</li>
+          <li>Another way: when you open <code>simulateur_foret_etudiant.py</code>, PyCharm often shows a yellow banner offering <span class="ui">Install requirements</span>; click it, then <span class="ui">Install</span>.</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="run">
+    <h2><span class="h">D · Run the simulator</span></h2>
+    <ol class="steps">
+      <li data-p="D">Open <code>simulateur_foret_etudiant.py</code>.</li>
+      <li data-p="D">Click the <strong>green arrow</strong> in the margin, next to the line <code>if __name__ == "__main__":</code>, then <span class="ui">Run 'simulateur_foret_etudiant'</span>. You can also right-click the file, then <span class="ui">Run</span>.</li>
+      <li data-p="D">A window opens. It may appear behind PyCharm. Later runs use the ▶ button at the top right of PyCharm (<kbd>Shift</kbd>+<kbd>F10</kbd>).</li>
+    </ol>
+  </section>
+
+  <section id="use">
+    <h2><span class="h">E · Use the simulator</span></h2>
+    <ol class="steps">
+      <li data-p="E"><strong>Set the parameters</strong>, on the left of the window. Hover over a parameter to display its role, or click <span class="ui">?</span>.
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Parameter</th><th>Role</th><th>Default</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>A</td><td>shade of a branch: L = (1 − A)<sup>n</sup></td><td>0.25</td></tr>
+              <tr><td>E</td><td>spacing between two trees (the forest has C = K × E columns)</td><td>3</td></tr>
+              <tr><td>S</td><td>number of seasons</td><td>120</td></tr>
+              <tr><td>K</td><td>trees per forest</td><td>1,000</td></tr>
+              <tr><td>R</td><td>number of forests (seeds: seed, seed + 1, …)</td><td>8</td></tr>
+              <tr><td>Graine</td><td>seed of the first forest</td><td>1</td></tr>
+              <tr><td>HMAX</td><td>rows of the light grid</td><td>160</td></tr>
+              <tr><td>P_max</td><td>maximum number of branches per tree (beyond it, the tree is truncated)</td><td>20,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        The box <span class="ui">Plantation identique</span> (identical planting) puts all the trunks at altitude 1, like the option <code>identique</code> of your campaign.
+      </li>
+      <li data-p="E"><strong>Run the simulations</strong>: button <span class="ui">Lancer les R simulations</span>. The forests are simulated in parallel on the processor cores; the progress bar counts the finished forests. With the default values, allow a few seconds per forest.</li>
+      <li data-p="E"><strong>Read the results</strong>. The window shows:
+        <ul>
+          <li>four histograms, over the K × R trees: number of nodes (branches), height, altitude of the top, extent in x;</li>
+          <li>the side view of the first trees of forest 1 (their number is set on the left).</li>
+        </ul>
+        The number of bins and the logarithmic scale are set on the left, without running the simulation again. The toolbar above the charts zooms and saves the image. If the status message reports <strong>truncated trees</strong>, increase P_max: otherwise, the histograms are distorted.
+      </li>
+      <li data-p="E"><strong>Save the data files</strong>: button <span class="ui">Enregistrer les fichiers de données (CSV)</span>. Choose a folder and a <strong>prefix</strong>, for example <code>C1</code> in the <code>output</code> folder of your C project. Two files are created: <code>C1_arbres.csv</code> (one line per tree) and <code>C1_forets.csv</code> (one line per forest). Their first two lines:
+<pre><code># K=1000 E=3 A=0.250 S=120 R=8 graine=1 identique=0 HMAX=160 P_max=20000
+foret;arbre;rameaux;hauteur;cime;extension;tronque</code></pre>
+<pre><code># K=1000 E=3 A=0.250 S=120 R=8 graine=1 identique=0 HMAX=160 P_max=20000
+foret;rameaux;cime_moy;extension_moy</code></pre>
+        The first line of each file recalls the settings: keep it, it will tell you later where the data come from.
+      </li>
+    </ol>
+  </section>
+
+  <section id="analyse">
+    <h2><span class="h">F · Analyse with your C tool</span></h2>
+    <p class="lead">The files have the same format as those of your campaign: <code>readColumn</code> reads them as they are.</p>
+    <ol class="steps">
+      <li data-p="F">In CLion, open <span class="ui">Run → Edit Configurations…</span> and choose the target <code>p3_etape_3</code>.</li>
+      <li data-p="F">In <span class="ui">Program arguments</span>, give the file, the column, the number of bins and the SVG file, for example:
+<pre><code>output/C1_arbres.csv cime 24 output/C1_cime.svg</code></pre>
+      </li>
+    </ol>
+  </section>
+
+  <section id="troubleshooting">
+    <h2><span class="h">Troubleshooting</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Symptom</th><th>What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ModuleNotFoundError: No module named 'numpy'</code> (or <code>'matplotlib'</code>)</td><td>The libraries were installed in another Python than the project's. Do part C again in the terminal <strong>of PyCharm</strong>, prompt <code>(.venv)</code>.</td></tr>
+          <tr><td><code>ERROR: Could not open requirements file</code></td><td><code>requirements.txt</code> is not in the project folder: add it (step B5).</td></tr>
+          <tr><td><code>ModuleNotFoundError: No module named '_tkinter'</code> (or <code>'tkinter'</code>)</td><td>Python was installed without Tk. Windows: run the installer again, <span class="ui">Modify</span>, tick <span class="ui">tcl/tk and IDLE</span>. macOS with Homebrew: <code>brew install python-tk</code>. Linux: <code>sudo apt install python3-tk</code>.</td></tr>
+          <tr><td><code>python</code> not found in the terminal (Windows)</td><td>Python is not in the PATH: run the installer again and tick <span class="ui">Add python.exe to PATH</span>, or type <code>py</code> instead of <code>python</code>.</td></tr>
+          <tr><td>Nothing appears after <span class="ui">Run</span></td><td>The window is behind PyCharm: look for it in the taskbar.</td></tr>
+          <tr><td>The simulation is very long, or the computer slows down</td><td>K × R × S is too large for the computer: start with K = 200 and R = 4, then increase.</td></tr>
+          <tr><td>“La simulation a échoué” (the simulation failed)</td><td>Not enough memory: decrease K, R or P_max, or untick <span class="ui">Dessiner les … premiers arbres</span>.</td></tr>
+          <tr><td><code>p3_etape_3</code> cannot find the CSV file</td><td><span class="ui">Run → Edit Configurations…</span> → <span class="ui">Working directory</span> must be the folder of the C project: <code>$ProjectFileDir$</code>. Also check that the file is in <code>output/</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+</div>
+
+</div>
+
+</body>
+</html>
