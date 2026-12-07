@@ -144,14 +144,14 @@
       <li data-p="E"><strong>Lancez les simulations</strong> : bouton <span class="ui">Lancer les R simulations</span>. Les forêts sont simulées en parallèle sur les cœurs du processeur ; la barre de progression compte les forêts terminées. Avec les valeurs par défaut, comptez quelques secondes par forêt.</li>
       <li data-p="E"><strong>Lisez les résultats</strong>. La fenêtre affiche :
         <ul>
-          <li>quatre histogrammes, sur les K × R arbres : nombre de nœuds (rameaux), hauteur, altitude de la cime, étendue en x (extension) ;</li>
+          <li>cinq histogrammes, sur les K × R arbres : nombre de nœuds (rameaux), hauteur, nombre de feuilles (bourgeons), altitude de la cime, étendue en x (extension) ;</li>
           <li>le dessin, de profil, des premiers arbres de la forêt 1 (leur nombre se règle à gauche).</li>
         </ul>
         Le nombre de classes et l'échelle logarithmique se règlent à gauche, sans relancer la simulation. La barre d'outils au-dessus des graphiques sert à zoomer et à enregistrer l'image. Si le message d'état signale des <strong>arbres tronqués</strong>, augmentez P_max : sinon, les histogrammes sont faussés.
       </li>
       <li data-p="E"><strong>Enregistrez les fichiers de données</strong> : bouton <span class="ui">Enregistrer les fichiers de données (CSV)</span>. Choisissez un dossier et un <strong>préfixe</strong>, par exemple <code>C1</code> dans le dossier <code>output</code> de votre projet C. Deux fichiers sont créés : <code>C1_arbres.csv</code> (une ligne par arbre) et <code>C1_forets.csv</code> (une ligne par forêt). Leurs deux premières lignes :
 <pre><code># K=1000 E=3 A=0.250 S=120 R=8 graine=1 identique=0 HMAX=160 P_max=20000
-foret;arbre;rameaux;hauteur;cime;extension;tronque</code></pre>
+foret;arbre;rameaux;hauteur;cime;extension;tronque;feuilles</code></pre>
 <pre><code># K=1000 E=3 A=0.250 S=120 R=8 graine=1 identique=0 HMAX=160 P_max=20000
 foret;rameaux;cime_moy;extension_moy</code></pre>
         La première ligne de chaque fichier rappelle les réglages : gardez-la, elle vous dira plus tard d'où viennent les données.
@@ -161,7 +161,7 @@ foret;rameaux;cime_moy;extension_moy</code></pre>
 
   <section id="analyser">
     <h2><span class="h">F · Analyser avec votre outil C</span></h2>
-    <p class="lead">Les fichiers ont le même format que ceux de votre campagne : <code>readColumn</code> les lit tels quels.</p>
+    <p class="lead">Les fichiers ont le même format que ceux de votre campagne, avec une colonne de plus à la fin de <code>…_arbres.csv</code>, <code>feuilles</code> : <code>readColumn</code> les lit tels quels.</p>
     <ol class="steps">
       <li data-p="F">Dans CLion, ouvrez <span class="ui">Run → Edit Configurations…</span> et choisissez la cible <code>p3_etape_3</code>.</li>
       <li data-p="F">Dans <span class="ui">Program arguments</span>, indiquez le fichier, la colonne, le nombre de classes et le fichier SVG, par exemple :

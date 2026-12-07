@@ -145,14 +145,14 @@
       <li data-p="E"><strong>Run the simulations</strong>: button <span class="ui">Lancer les R simulations</span>. The forests are simulated in parallel on the processor cores; the progress bar counts the finished forests. With the default values, allow a few seconds per forest.</li>
       <li data-p="E"><strong>Read the results</strong>. The window shows:
         <ul>
-          <li>four histograms, over the K × R trees: number of nodes (branches), height, altitude of the top, extent in x;</li>
+          <li>five histograms, over the K × R trees: number of nodes (branches), height, number of leaves (buds), altitude of the top, extent in x;</li>
           <li>the side view of the first trees of forest 1 (their number is set on the left).</li>
         </ul>
         The number of bins and the logarithmic scale are set on the left, without running the simulation again. The toolbar above the charts zooms and saves the image. If the status message reports <strong>truncated trees</strong>, increase P_max: otherwise, the histograms are distorted.
       </li>
       <li data-p="E"><strong>Save the data files</strong>: button <span class="ui">Enregistrer les fichiers de données (CSV)</span>. Choose a folder and a <strong>prefix</strong>, for example <code>C1</code> in the <code>output</code> folder of your C project. Two files are created: <code>C1_arbres.csv</code> (one line per tree) and <code>C1_forets.csv</code> (one line per forest). Their first two lines:
 <pre><code># K=1000 E=3 A=0.250 S=120 R=8 graine=1 identique=0 HMAX=160 P_max=20000
-foret;arbre;rameaux;hauteur;cime;extension;tronque</code></pre>
+foret;arbre;rameaux;hauteur;cime;extension;tronque;feuilles</code></pre>
 <pre><code># K=1000 E=3 A=0.250 S=120 R=8 graine=1 identique=0 HMAX=160 P_max=20000
 foret;rameaux;cime_moy;extension_moy</code></pre>
         The first line of each file recalls the settings: keep it, it will tell you later where the data come from.
@@ -162,7 +162,7 @@ foret;rameaux;cime_moy;extension_moy</code></pre>
 
   <section id="analyse">
     <h2><span class="h">F · Analyse with your C tool</span></h2>
-    <p class="lead">The files have the same format as those of your campaign: <code>readColumn</code> reads them as they are.</p>
+    <p class="lead">The files have the same format as those of your campaign, with one more column at the end of <code>…_arbres.csv</code>, <code>feuilles</code> (leaves): <code>readColumn</code> reads them as they are.</p>
     <ol class="steps">
       <li data-p="F">In CLion, open <span class="ui">Run → Edit Configurations…</span> and choose the target <code>p3_etape_3</code>.</li>
       <li data-p="F">In <span class="ui">Program arguments</span>, give the file, the column, the number of bins and the SVG file, for example:
